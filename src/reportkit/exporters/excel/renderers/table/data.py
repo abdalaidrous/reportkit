@@ -8,7 +8,8 @@ from .widths import width_characters
 
 class TableDataRenderer:
     """
-    Render a Table in the data mode: its own sheet with one header row, typed values, frozen header and AutoFilter.
+    Render a Table in the data mode: its own sheet with one header row, typed values, frozen header and AutoFilter; the
+    last two can be turned off with ExcelOptions or per table with TableStyle.
     """
 
     def render(self, component, context, engine):
@@ -22,7 +23,8 @@ class TableDataRenderer:
         for index, column in enumerate(component.columns, start=1):
             sheet.set_column_width(index, width_characters(column))
 
-        sheet.freeze_header()
+        if self.enabled(component, engine, "freeze_header"):
+            sheet.freeze_header()
         sheet.append([(header_text(column, " / "), get_header_style(component, styles), None) for column in component.columns])
 
         for row_number, table_row in enumerate(component.rows, start=2):
@@ -32,7 +34,16 @@ class TableDataRenderer:
         if component.footer:
             sheet.append(self.prepare_row(component, component.footer, sheet.rows + 1, engine, occupied))
 
-        sheet.add_filter()
+        if self.enabled(component, engine, "auto_filter"):
+            sheet.add_filter()
+
+    @staticmethod
+    def enabled(component, engine, name):
+        """
+        Return whether a sheet feature is on: the table's TableStyle setting wins over the ExcelOptions default.
+        """
+        value = getattr(component.table_style, name)
+        return getattr(engine.options, name) if value is None else value
 
     @staticmethod
     def prepare_row(component, table_row, row_number, engine, occupied):

@@ -213,6 +213,15 @@ memory as a whole.
 - `formatted` (default): one printable sheet with merged cells, colors, borders, logo, RTL and print settings.
 - `data`: analysis-ready sheets with real numbers and dates, frozen headers and AutoFilter. With `streaming=True` memory
   stays flat, which is the right choice for very large reports.
+- `auto_filter=False` / `freeze_header=False` (both `True` by default) leave out the AutoFilter or the frozen header row
+  of the `data` table sheets; the `formatted` mode adds neither, so they only affect `data`. One table can override them
+  with `TableStyle(auto_filter=False)` or `TableBuilder().auto_filter(False)` (`None`, the default, follows
+  `ExcelOptions`):
+
+```python
+ExcelOptions(mode="data", streaming=True, auto_filter=False, freeze_header=False)    # every table sheet
+TableBuilder().columns(*columns).rows(rows).auto_filter(False).build()               # this table only
+```
 - Charts are native Excel charts: their values go to a hidden "Chart data" sheet (`formatted`) or to the chart's own sheet
   beside the chart (`data`). `PageCount` goes to the right section of the printed footer.
 - Values are written as they arrive: no formulas, text is always stored as text (formula injection safe), and decimals

@@ -3,6 +3,22 @@
 All notable changes to pyreportkit. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 follow [Semantic Versioning](https://semver.org/).
 
+## [0.2.2] - 2026-12-09
+
+### Added
+
+- `ExcelOptions(auto_filter=True, freeze_header=True)`: turn off the AutoFilter or the frozen header row of the table
+  sheets in the `data` mode. The defaults keep the previous behavior; both must be booleans.
+- Per-table override: `TableStyle(auto_filter=..., freeze_header=...)` (default `None`, which follows `ExcelOptions`),
+  or `TableBuilder().auto_filter(False)` / `.freeze_header(False)`.
+
+### Fixed
+
+- Importing the Excel or Word writer first (for example `import reportkit.exporters.excel.workbook`, or the first
+  Excel, Word or PDF export after a restart) failed with a circular import between `rendering/chart.py` and
+  `styles/tokens.py`. `styles/tokens.py` no longer imports the HTML exporter package; the stylesheet folder now comes
+  from `reportkit.styles.static.HTML_STATIC_DIR`, which `HtmlTemplateEngine` reuses.
+
 ## [0.2.1] - 2026-11-23
 
 ### Added
@@ -52,6 +68,7 @@ follow [Semantic Versioning](https://semver.org/).
 - First release: components (document, layout, typography, tables, information, media, pagination), styles and design
   tokens, and the HTML, PDF (WeasyPrint), Excel (openpyxl) and Word (python-docx) exporters, with RTL/LTR support.
 
+[0.2.2]: https://github.com/abdalaidrous/reportkit/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/abdalaidrous/reportkit/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/abdalaidrous/reportkit/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/abdalaidrous/reportkit/releases/tag/v0.1.0

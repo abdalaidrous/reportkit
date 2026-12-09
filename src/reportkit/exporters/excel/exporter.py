@@ -23,6 +23,8 @@ class ExcelOptions:
     streaming: bool = False
     sheet_name: str = "Report"
     decimal_policy: str = "error"
+    auto_filter: bool = True  # data mode: AutoFilter over each table sheet; a table's TableStyle(auto_filter=...) wins.
+    freeze_header: bool = True  # data mode: keep each table's header row visible; TableStyle(freeze_header=...) wins.
 
     def __post_init__(self):
         """
@@ -32,6 +34,7 @@ class ExcelOptions:
         self.validate_streaming()
         self.validate_decimal_policy()
         self.validate_sheet_name()
+        self.validate_flags()
 
     def validate_mode(self):
         """
@@ -60,6 +63,14 @@ class ExcelOptions:
         """
         if not self.sheet_name or len(self.sheet_name) > 31 or INVALID_SHEET_NAME.search(self.sheet_name) or self.sheet_name.strip("'") != self.sheet_name:
             raise ExcelExportError(f"Invalid Excel sheet name {self.sheet_name!r}: use 1-31 characters without [ ] : * ? / \\ and no leading or trailing apostrophe.")
+
+    def validate_flags(self):
+        """
+        Require booleans for the on/off options so a value like "false" is not silently treated as on.
+        """
+        for name in ("auto_filter", "freeze_header"):
+            if not isinstance(getattr(self, name), bool):
+                raise ExcelExportError(f"{name} must be a boolean, got {getattr(self, name)!r}.")
 
 
 class ExcelExporter(BaseExporter):

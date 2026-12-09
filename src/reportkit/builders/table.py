@@ -1,4 +1,5 @@
 from collections.abc import Iterable, Iterator, Mapping
+from dataclasses import replace
 from typing import Any
 
 from ..components.table import Table, TableColumn, TableRow, TableStyle
@@ -54,6 +55,7 @@ class TableBuilder:
         self._title: str | None = None
         self._style = Style()
         self._table_style = TableStyle()
+        self._excel: dict[str, bool] = {}
 
     def column(self, key: str, title: str, **options) -> "TableBuilder":
         """
@@ -106,6 +108,20 @@ class TableBuilder:
         self._table_style = table_style if table_style is not None else TableStyle(**options)
         return self
 
+    def auto_filter(self, enabled: bool = True) -> "TableBuilder":
+        """
+        Turn the Excel data-mode AutoFilter on or off for this table, over the ExcelOptions default.
+        """
+        self._excel["auto_filter"] = enabled
+        return self
+
+    def freeze_header(self, enabled: bool = True) -> "TableBuilder":
+        """
+        Turn the Excel data-mode frozen header row on or off for this table, over the ExcelOptions default.
+        """
+        self._excel["freeze_header"] = enabled
+        return self
+
     def build(self) -> Table:
         """
         Create the validated Table.
@@ -116,5 +132,5 @@ class TableBuilder:
             header=self._title,
             footer=self._totals,
             style=self._style,
-            table_style=self._table_style,
+            table_style=replace(self._table_style, **self._excel),
         )
