@@ -159,7 +159,7 @@ reportkit/
 │       │   ├── exceptions.py     # PdfExportError
 │       │   └── resources/        # fetcher.py (URLFetcher لـ WeasyPrint 70) و policy.py (PdfResourcePolicy)
 │       ├── excel/
-│       │   ├── exporter.py       # ExcelExporter + ExcelOptions (mode, streaming, sheet_name, decimal_policy)
+│       │   ├── exporter.py       # ExcelExporter + ExcelOptions (mode, streaming, sheet_name, decimal_policy, auto_filter, freeze_header)
 │       │   ├── workbook.py       # ExcelWorkbook + FormattedEngine + DataEngine
 │       │   ├── worksheet.py      # FormattedSheet (دمج/طباعة) و DataSheet (إلحاق فقط، يعمل مع Streaming)
 │       │   ├── styles.py         # Style → openpyxl مع cache، والألوان من tokens.css
@@ -246,6 +246,7 @@ xlsx = ExcelExporter().export(document, context, ExcelOptions(mode="data", strea
 - للتقارير الضخمة (عشرات الآلاف من الصفوف فأكثر) استخدم `ExcelOptions(mode="data", streaming=True)`: ذاكرة شبه ثابتة (نحو 84 MB لـ 100 ألف صف).
 - `Chart` رسم Excel أصلي: القيم في ورقة مخفية "Chart data" (formatted) أو في ورقة الرسم نفسها (data). `PageCount` في القسم الأيمن من تذييل الطباعة، و`QRCode` صورة PNG.
 - `export_to(document, target, context, options)` يكتب إلى مسار أو stream عبر ملف مؤقت (لا يُحمَّل الملف كاملًا في الذاكرة).
+- `auto_filter` و`freeze_header` (افتراضيًا True) لنمط data فقط، و`TableStyle(auto_filter=..., freeze_header=...)` أو `TableBuilder().auto_filter(False)` يتجاوزها لجدول واحد (`None` يتبع ExcelOptions).
 - غير مدعوم: الصور البعيدة وصور SVG.
 
 ## تصدير Word
@@ -263,6 +264,7 @@ WordExporter().export_to(document, "report.docx", context)   # مسار أو str
 - Header/Footer المتكرر يذهب إلى رأس/تذييل صفحة Word، و`PageNumber` يستخدم حقول PAGE و NUMPAGES.
 - الجداول الضخمة: `renderers/table/rows.py` (`TableRows`) يضيف الصفوف دون `add_row`/`len(table.rows)`/`table.cell` في python-docx (كلها تمر على الجدول كاملًا)، وينقل الصفوف المنتهية لجداول جسم المستند إلى `document/spool.py` (`RowSpool`) كل 200 صف مع تعليق علامة في مكانها؛ `document/package.py` يعيد كتابة الحزمة ويضخ الصفوف مكان العلامة عند الحفظ. الصفوف التي يصلها rowspan تبقى في الشجرة.
 - `styles/text.py` يبني خصائص الفقرة والـ run مرة لكل (نمط، اتجاه) وينسخها (`lru_cache` + `deepcopy`)؛ الناتج مطابق بايتًا ببايت. 10 آلاف صف: 43 ث و70MB (كان 179 ث و872MB).
+- `styles/tokens.py` يقرأ tokens.css عبر `styles/static.py` (`HTML_STATIC_DIR`) ولا يستورد حزمة `exporters.html` (كان ذلك يسبب استيرادًا دائريًا مع `rendering/chart.py`). لا تستورد من `exporters` على مستوى الوحدة داخل styles/rendering؛ `tests/test_imports.py` يتحقق في مفسر جديد.
 - المنطق المشترك بين المصدّرين في `styles/tokens.py` و`styles/table.py` و`styles/borders.py` و`rendering/tracks.py` و`rendering/table.py`.
 
 ## التحقق

@@ -1,7 +1,7 @@
 import re
 from functools import cache
 
-from ..exporters.html.templates import HtmlTemplateEngine
+from .static import HTML_STATIC_DIR
 
 TOKEN_PATTERN = re.compile(r"(--rk-[\w-]+)\s*:\s*([^;]+);")
 
@@ -11,7 +11,7 @@ def load_tokens():
     """
     Read the design tokens from tokens.css so every exporter reuses the HTML visual identity.
     """
-    raw = dict(TOKEN_PATTERN.findall((HtmlTemplateEngine().static_dir / "tokens.css").read_text(encoding="utf-8")))
+    raw = dict(TOKEN_PATTERN.findall((HTML_STATIC_DIR / "tokens.css").read_text(encoding="utf-8")))
     return {name: resolve_token(value.strip(), raw) for name, value in raw.items()}
 
 

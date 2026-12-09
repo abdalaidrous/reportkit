@@ -19,3 +19,5 @@ class TableStyle:
     repeat_header: bool = True
     avoid_row_break: bool = True
     header_style: Style | None = None  # Merged over the header cells (for example a brand background and text color).
+    auto_filter: bool | None = None  # Excel data mode: AutoFilter on this table's sheet; None follows ExcelOptions.
+    freeze_header: bool | None = None  # Excel data mode: frozen header row on this table's sheet; None follows ExcelOptions.

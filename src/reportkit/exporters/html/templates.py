@@ -2,6 +2,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from ...styles.static import HTML_STATIC_DIR
+
 
 class HtmlTemplateEngine:
     """
@@ -13,7 +15,7 @@ class HtmlTemplateEngine:
         Initialize template and stylesheet directories.
         """
         root = Path(__file__).parent
-        self.static_dir = Path(static_dir) if static_dir is not None else root / "static"
+        self.static_dir = Path(static_dir) if static_dir is not None else HTML_STATIC_DIR
         self.environment = Environment(loader=FileSystemLoader(template_dir or root / "templates"), autoescape=select_autoescape(["html", "xml"]))
 
     def render(self, template_name: str, **context) -> str:

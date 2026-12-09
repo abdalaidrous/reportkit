@@ -69,3 +69,8 @@ class TableValidator:
 
         if table_style.header_style is not None and not isinstance(table_style.header_style, Style):
             raise TypeError("Table header_style must be a Style instance.")
+
+        for name in ("auto_filter", "freeze_header"):
+            value = getattr(table_style, name)
+            if value is not None and not isinstance(value, bool):
+                raise TypeError(f"Table {name} must be True, False or None.")
