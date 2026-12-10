@@ -20,6 +20,7 @@ class ReportExport:
         "xlsx": "excel",
         "word": "word",
         "docx": "word",
+        "csv": "csv",
     }
 
     @classmethod

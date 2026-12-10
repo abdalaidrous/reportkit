@@ -165,6 +165,7 @@ reportkit/
 │       │   ├── styles.py         # Style → openpyxl مع cache، والألوان من tokens.css
 │       │   ├── values.py         # الأنواع الأصلية، سياسة Decimal، تنسيقات الأرقام والتواريخ
 │       │   └── renderers/        # Renderer لكل مكوّن في كل نمط
+│       ├── csv/              # CsvExporter + CsvOptions: الجداول فقط، قيم قابلة للقراءة آليًا، بلا اعتماد إضافي
 │       └── json.py
 ├── tests/                       # unittest: الجداول والصفحات
 ```
