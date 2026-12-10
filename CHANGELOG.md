@@ -3,6 +3,14 @@
 All notable changes to pyreportkit. The format follows [Keep a Changelog](https://keepachangelog.com/), and versions
 follow [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-10
+
+### Added
+
+- CSV export: `reportkit.exporters.csv.CsvExporter` (registered as `"csv"`, also through `ReportBuilder.export("csv")`)
+  writes the report's tables with machine-readable values. `CsvOptions(delimiter=",", encoding="utf-8-sig",
+  include_footer=True, escape_formulas=True)`. Rows are streamed and no extra dependency is needed.
+
 ## [0.2.2] - 2026-12-09
 
 ### Added

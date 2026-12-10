@@ -18,6 +18,7 @@ MODULES = [
     ("reportkit.exporters.excel", None),
     ("reportkit.exporters.excel.workbook", "openpyxl"),
     ("reportkit.exporters.word", None),
+    ("reportkit.exporters.csv", None),
     ("reportkit.exporters.word.document", "docx"),
     ("reportkit.builders", None),
 ]

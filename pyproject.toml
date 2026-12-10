@@ -5,14 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 # The distribution is "pyreportkit"; the import name is "reportkit".
 name = "pyreportkit"
-version = "0.2.2"
-description = "Build bilingual (Arabic/English, RTL/LTR) reports from reusable components and export them to HTML, PDF, Excel and Word."
+version = "0.3.0"
+description = "Build bilingual (Arabic/English, RTL/LTR) reports from reusable components and export them to HTML, PDF, Excel, Word and CSV."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Abdullah Alaidrous" }]
-keywords = ["report", "reporting", "pdf", "excel", "xlsx", "docx", "html", "arabic", "rtl"]
+keywords = ["report", "reporting", "pdf", "excel", "xlsx", "docx", "csv", "html", "arabic", "rtl"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Developers",

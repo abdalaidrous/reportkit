@@ -55,7 +55,7 @@ builder = (
 )
 
 context = RenderingContext(language="ar", direction="rtl")
-builder.export_to("html", "report.html", context)       # "pdf", "xlsx"/"excel", "docx"/"word"
+builder.export_to("html", "report.html", context)       # "pdf", "xlsx"/"excel", "docx"/"word", "csv"
 pdf_bytes = builder.export("pdf", context)               # or get the bytes
 report = builder.build()                                 # or the Report, for any exporter
 ```
@@ -243,6 +243,20 @@ as the table of its values; QR codes are PNG pictures.
 Large tables keep memory flat: rows may be a lazy iterator, and finished rows of tables placed in the document body are
 moved to temporary storage (memory, then disk) and streamed back into the file on save. 10,000 rows take about 43 s and
 70 MB; the output is identical to building the whole document in memory.
+
+### CSV
+
+```python
+from reportkit.exporters.csv import CsvExporter, CsvOptions
+
+data = CsvExporter().export(report)                          # bytes, UTF-8 with a BOM so Excel reads Arabic
+CsvExporter().export_to(report, "report.csv", None, CsvOptions(delimiter=";", include_footer=False))
+```
+
+Only tables are written: one header row per table (title / subtitle), its rows and its footer (totals); several tables
+are separated by an empty line. Values stay machine-readable (plain decimals, ISO dates, no currency or thousands
+separators), text starting with `=`, `+`, `-` or `@` is prefixed with `'` (turn off with `escape_formulas=False`), and
+rows are streamed. No extra dependency is needed.
 
 ### Exporter registry
 
